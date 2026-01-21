@@ -1,0 +1,12 @@
+-- Stacks Crowdfund Database Initialization
+-- Placeholder for any database-backed tooling.
+
+-- Example (PostgreSQL):
+-- CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+-- CREATE TABLE IF NOT EXISTS crowdfund_events (
+--   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+--   campaign_id TEXT NOT NULL,
+--   contributor TEXT NOT NULL,
+--   amount BIGINT NOT NULL,
+--   created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+-- );
