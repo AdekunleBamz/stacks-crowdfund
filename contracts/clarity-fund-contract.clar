@@ -131,6 +131,9 @@
     ;; Increment counter for next campaign
     (var-set campaign-counter campaign-id)
     
+
+
+    
     ;; Return campaign ID
     (ok campaign-id)
   )
@@ -171,6 +174,12 @@
       (merge campaign { total-pledged: (+ (get total-pledged campaign) amount) })
     )
     
+    ;; Emit event
+    (print { event: "pledge_made", campaign-id: campaign-id, backer: tx-sender, amount: amount, total-pledged: (+ (get total-pledged campaign) amount) })
+
+    ;; Emit event
+
+    
     (ok true)
   )
 )
@@ -205,6 +214,12 @@
       (merge campaign { claimed: true })
     )
     
+    ;; Emit event
+    (print { event: "funds_claimed", campaign-id: campaign-id, creator: tx-sender, amount: total-amount })
+    
+    ;; Emit event
+
+    
     (ok total-amount)
   )
 )
@@ -236,6 +251,12 @@
       { backer: backer, campaign-id: campaign-id }
       (merge backer-pledge { refunded: true })
     )
+    
+    ;; Emit event
+    (print { event: "refund_claimed", campaign-id: campaign-id, backer: backer, amount: refund-amount })
+
+    ;; Emit event
+
     
     (ok refund-amount)
   )
