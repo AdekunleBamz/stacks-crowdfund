@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Clarinet
+        uses: hirosystems/setup-clarinet@v1
+        with:
+          version: '3.0.0'
+
+      - name: Check contracts
+        run: clarinet check
+
+      - name: Run tests
+        # The package.json uses "vitest run"
+        run: |
+          npm install
+          npm test

@@ -3,7 +3,7 @@
 **/settings/Testnet.toml
 .cache/**
 history.txt
-.github/
+
 logs
 *.log
 npm-debug.log*
